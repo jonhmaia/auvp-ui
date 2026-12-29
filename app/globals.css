@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* The app toggles dark mode with a class, not the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Bento design system
+   Near-black (or soft gray) canvas, borderless tiles, ONE light gradient tile
+   per screen (hero), white pills for the active/primary state.
+   A theme only changes the accent + the hero gradient; neutrals never change.
+   ========================================================================== */
+
+:root {
+  --bg: #ebebee;
+  --surface: #ffffff;
+  --surface-2: #f2f2f5;
+  --surface-3: #e4e4e9;
+  --border: rgba(17, 17, 19, 0.09);
+  --fg: #111113;
+  --muted: #66666d;
+  --inverse: #111113;
+  --inverse-fg: #ffffff;
+  --primary-fg: #ffffff;
+  --success: #13803d;
+  --success-soft: #dcf5e4;
+  --warning: #a65a05;
+  --warning-soft: #fdf0d3;
+  --danger: #cf2a2a;
+  --danger-soft: #fde6e6;
+  --chart-1: #c04fb2;
+  --chart-2: #c07f10;
+  --chart-3: #6f6ce0;
+  --chart-4: #0f9870;
+  --chart-5: #2f76c8;
+  --chart-other: #9a9aa3;
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --surface: #1a1a1c;
+  --surface-2: #252528;
+  --surface-3: #35353a;
+  --border: rgba(255, 255, 255, 0.08);
+  --fg: #f5f5f6;
+  --muted: #98989f;
+  --inverse: #ffffff;
+  --inverse-fg: #0b0b0c;
+  --primary-fg: #0b0b0c;
+  --success: #5fd38d;
+  --success-soft: rgba(95, 211, 141, 0.14);
+  --warning: #f2b95c;
+  --warning-soft: rgba(242, 185, 92, 0.14);
+  --danger: #ff8a85;
+  --danger-soft: rgba(255, 138, 133, 0.14);
+  --chart-1: #c964bb;
+  --chart-2: #c08a2c;
+  --chart-3: #8583ea;
+  --chart-4: #22a578;
+  --chart-5: #4f8fd8;
+  --chart-other: #6d6d76;
+}
+
+/* Hero gradient (a = saturated edge, b = pale body), ink over it, and the deep
+   tone used by the credit-card tile. Identical in light and dark. */
+:root, [data-theme="blue"] { --hero-a: #8cc3f8; --hero-b: #d3eaff; --hero-ink: #0c1a28; --deep: #2c405a; --primary: #1c66b3; }
+[data-theme="emerald"] { --hero-a: #85deb8; --hero-b: #cff6e2; --hero-ink: #08221a; --deep: #1d4a3b; --primary: #0b7552; }
+[data-theme="violet"] { --hero-a: #b9a5fa; --hero-b: #e6deff; --hero-ink: #191031; --deep: #3d3166; --primary: #6741c9; }
+[data-theme="amber"] { --hero-a: #f4c06a; --hero-b: #fdeac6; --hero-ink: #291a04; --deep: #57401d; --primary: #935a07; }
+[data-theme="rose"] { --hero-a: #f8a5b8; --hero-b: #ffe0e7; --hero-ink: #2c0d15; --deep: #5e2b39; --primary: #b52a4d; }
+[data-theme="graphite"] { --hero-a: #bfbfc6; --hero-b: #ededf0; --hero-ink: #111113; --deep: #3f3f46; --primary: #3f3f46; }
+
+.dark, .dark[data-theme="blue"] { --primary: #b3dbff; }
+.dark[data-theme="emerald"] { --primary: #a4ecca; }
+.dark[data-theme="violet"] { --primary: #cfc2ff; }
+.dark[data-theme="amber"] { --primary: #f8d596; }
+.dark[data-theme="rose"] { --primary: #ffc2cf; }
+.dark[data-theme="graphite"] { --primary: #e2e2e6; }
+
+:root {
+  --primary-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+  /* Stacked columns: one hue, three lightness steps, separated by a surface gap. */
+  --stack-1: color-mix(in oklab, var(--primary) 50%, var(--surface));
+  --stack-2: color-mix(in oklab, var(--primary) 74%, var(--surface));
+  --stack-3: var(--primary);
+}
+.dark {
+  --stack-1: color-mix(in oklab, var(--primary) 36%, var(--surface));
+  --stack-2: color-mix(in oklab, var(--primary) 66%, var(--surface));
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ui-mono), ui-monospace, monospace;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+@layer base {
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+
+@layer components {
+  .card {
+    background-color: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 1.5rem;
+  }
+
+  /* Solid action: white on dark, black on light. */
+  .btn-solid {
+    background: var(--inverse);
+    color: var(--inverse-fg);
+  }
+
+  /* Theme-tinted brand eye emblem. */
+  .brand-mark {
+    background:
+      radial-gradient(85% 90% at 28% 12%, rgba(255, 255, 255, 0.35), transparent 60%),
+      linear-gradient(140deg, var(--hero-a) 0%, color-mix(in oklab, var(--hero-a) 55%, var(--deep)) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* The one light tile of a screen. */
+  .hero-surface {
+    color: var(--hero-ink);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(75% 120% at 58% -5%, rgba(255, 255, 255, 0.92), transparent 62%),
+      radial-gradient(60% 110% at 100% 100%, var(--hero-a), transparent 72%),
+      linear-gradient(100deg, var(--hero-a) 0%, var(--hero-b) 55%, var(--hero-a) 100%);
+  }
+
+  /* Credit-card tile and tips: always dark, tinted by the theme. */
+  .deep-surface {
+    color: #ffffff;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(85% 75% at 78% 108%, color-mix(in oklab, var(--hero-a) 62%, transparent), transparent 72%),
+      linear-gradient(165deg, #101114 8%, var(--deep) 100%);
+  }
+
+  .icon-chip {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    color: var(--fg);
+    transition: background-color 150ms;
+  }
+  .icon-chip:hover { background: var(--surface-3); }
+  .hero-surface .icon-chip { background: rgba(255, 255, 255, 0.6); color: var(--hero-ink); }
+  .hero-surface .icon-chip:hover { background: rgba(255, 255, 255, 0.9); }
+  .deep-surface .icon-chip { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+  .deep-surface .icon-chip:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .field {
+    border-radius: 0.875rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Safe area helper for iOS mobile bottom nav */
+.pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
